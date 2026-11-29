@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Eval in replay mode, gated on the committed baseline
+        run: |
+          python -m evalh run evals/ --provider replay --out results/run.json
+          python -m evalh diff results/baseline.json results/run.json
