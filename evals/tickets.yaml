@@ -1,0 +1,67 @@
+# Golden set: extract a support ticket into JSON.
+system: >-
+  Extract a support ticket into JSON with keys customer_email (string),
+  category (billing | bug | account | feature_request), priority (low | medium | high)
+  and order_id (string or null). Reply with the JSON object only.
+checks:
+  - type: exact
+  - type: json_schema
+    schema:
+      type: object
+      required: [customer_email, category, priority, order_id]
+      additionalProperties: false
+      properties:
+        customer_email: {type: string, pattern: "^[^@\\s]+@[^@\\s]+$"}
+        category: {enum: [billing, bug, account, feature_request]}
+        priority: {enum: [low, medium, high]}
+        order_id: {type: [string, "null"]}
+cases:
+  - id: t01-double-charge
+    input: Hi, I was charged twice for order A-10293 this morning. Please refund one charge ASAP, this is a lot of money for me. - Maria Gomez (maria.gomez@example.com)
+    expected: {customer_email: maria.gomez@example.com, category: billing, priority: high, order_id: A-10293}
+    checks:
+      - {type: regex, pattern: '"order_id": ?"A-10293"'}
+      - type: llm_judge
+        rubric: The output is a bare JSON object with no prose and no markdown code fence.
+  - id: t02-export-crash
+    input: The desktop app crashes every time I click Export to PDF. Not urgent, I can use CSV for now. Regards, devon.price@example.org
+    expected: {customer_email: devon.price@example.org, category: bug, priority: medium, order_id: null}
+    checks:
+      - {type: contains, value: 'bug'}
+  - id: t03-locked-out
+    input: I've been locked out of my account since yesterday and the reset email never arrives. I have a client demo in an hour! sam.okoye@example.net
+    expected: {customer_email: sam.okoye@example.net, category: account, priority: high, order_id: null}
+    checks:
+      - {type: contains, value: 'account'}
+  - id: t04-dark-mode
+    input: Would love a dark mode someday. No rush at all. From lena.fischer@example.com
+    expected: {customer_email: lena.fischer@example.com, category: feature_request, priority: low, order_id: null}
+    checks:
+      - {type: contains, value: 'feature_request'}
+  - id: t05-billing-address
+    input: Can you update the billing address on our invoices to 14 Rue Cler, Paris? Thanks, accounts@brasserie-cler.example
+    expected: {customer_email: accounts@brasserie-cler.example, category: billing, priority: low, order_id: null}
+    checks:
+      - {type: contains, value: 'billing'}
+  - id: t06-checkout-500
+    input: Checkout returns a 500 error for order B-55120 and customers can't pay. Production is affected. ops@tiendaluna.example
+    expected: {customer_email: ops@tiendaluna.example, category: bug, priority: high, order_id: B-55120}
+    checks:
+      - {type: regex, pattern: '"order_id": ?"B-55120"'}
+  - id: t07-change-email
+    input: Please change the email on my profile from old.mail@example.com to priya.n@example.com. Not urgent. - Priya
+    expected: {customer_email: priya.n@example.com, category: account, priority: low, order_id: null}
+    checks:
+      - {type: contains, value: 'account'}
+  - id: t08-refund-missing
+    input: My refund for order C-77001 was promised 10 days ago and nothing has arrived. I need this sorted this week. tomas.rey@example.com
+    expected: {customer_email: tomas.rey@example.com, category: billing, priority: high, order_id: C-77001}
+    checks:
+      - {type: regex, pattern: '"order_id": ?"C-77001"'}
+  - id: t09-slow-search
+    input: Search has been slow lately, maybe 5 seconds per query. It's annoying but I can work. kofi.m@example.org
+    expected: {customer_email: kofi.m@example.org, category: bug, priority: medium, order_id: null}
+    checks:
+      - {type: contains, value: 'bug'}
+      - type: llm_judge
+        rubric: The output is a bare JSON object with no prose and no markdown code fence.

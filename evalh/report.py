@@ -11,8 +11,8 @@ def format_report(run):
              f"{r['latency_ms']:.0f}ms" if r["latency_ms"] is not None else "-")
             for r in run["results"]]
     w = max((len(r[0]) for r in rows), default=4)
-    lines = [f"{'case'.ljust(w)}  result  failed checks  latency"]
-    lines += [f"{k.ljust(w)}  {s:<6}  {f:<13}  {lat}" for k, s, f, lat in rows]
+    lines = [f"{'case'.ljust(w)}  result  {'failed checks':<26}  latency"]
+    lines += [f"{k.ljust(w)}  {s:<6}  {f:<26}  {lat}" for k, s, f, lat in rows]
     m = run["metrics"]
     lines.append("")
     lines.append(f"passed {m['passed']}/{m['cases']} ({m['pass_rate']:.0%})")

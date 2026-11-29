@@ -1,0 +1,101 @@
+{
+  "66daf6083154fa46": {
+    "input": "Hi, I was charged twice for order A-10293 this morning. Please refund one charge",
+    "response": {
+      "text": "{\"customer_email\": \"maria.gomez@example.com\", \"category\": \"billing\", \"priority\": \"high\", \"order_id\": \"A-10293\"}",
+      "latency_ms": 661.7,
+      "input_tokens": 159,
+      "output_tokens": 67
+    }
+  },
+  "5eac4114b3d6657a": {
+    "input": "Rubric: The output is a bare JSON object with no prose and no markdown code fenc",
+    "response": {
+      "text": "PASS\nBare JSON object, nothing else.",
+      "latency_ms": 511.2,
+      "input_tokens": 160,
+      "output_tokens": 14
+    }
+  },
+  "69e16c9ae260c760": {
+    "input": "The desktop app crashes every time I click Export to PDF. Not urgent, I can use ",
+    "response": {
+      "text": "{\"customer_email\": \"devon.price@example.org\", \"category\": \"bug\", \"priority\": \"medium\", \"order_id\": null}",
+      "latency_ms": 946.3,
+      "input_tokens": 151,
+      "output_tokens": 66
+    }
+  },
+  "f1e8bcb2912174a1": {
+    "input": "I've been locked out of my account since yesterday and the reset email never arr",
+    "response": {
+      "text": "{\"customer_email\": \"sam.okoye@example.net\", \"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "latency_ms": 443.0,
+      "input_tokens": 155,
+      "output_tokens": 66
+    }
+  },
+  "15ea9cf6c90d4842": {
+    "input": "Would love a dark mode someday. No rush at all. From lena.fischer@example.com",
+    "response": {
+      "text": "{\"customer_email\": \"lena.fischer@example.com\", \"category\": \"feature_request\", \"priority\": \"low\", \"order_id\": null}",
+      "latency_ms": 846.2,
+      "input_tokens": 139,
+      "output_tokens": 68
+    }
+  },
+  "39eb4fc3ac76363c": {
+    "input": "Can you update the billing address on our invoices to 14 Rue Cler, Paris? Thanks",
+    "response": {
+      "text": "{\"customer_email\": \"accounts@brasserie-cler.example\", \"category\": \"billing\", \"priority\": \"low\", \"order_id\": null}",
+      "latency_ms": 698.1,
+      "input_tokens": 148,
+      "output_tokens": 68
+    }
+  },
+  "ef38c0fb313d4bbd": {
+    "input": "Checkout returns a 500 error for order B-55120 and customers can't pay. Producti",
+    "response": {
+      "text": "{\"customer_email\": \"ops@tiendaluna.example\", \"category\": \"bug\", \"priority\": \"high\", \"order_id\": \"B-55120\"}",
+      "latency_ms": 430.5,
+      "input_tokens": 149,
+      "output_tokens": 66
+    }
+  },
+  "264e44e0a485ca79": {
+    "input": "Please change the email on my profile from old.mail@example.com to priya.n@examp",
+    "response": {
+      "text": "{\"customer_email\": \"priya.n@example.com\", \"category\": \"account\", \"priority\": \"low\", \"order_id\": null}",
+      "latency_ms": 821.5,
+      "input_tokens": 146,
+      "output_tokens": 65
+    }
+  },
+  "5a905e1887124e4a": {
+    "input": "My refund for order C-77001 was promised 10 days ago and nothing has arrived. I ",
+    "response": {
+      "text": "{\"customer_email\": \"tomas.rey@example.com\", \"category\": \"billing\", \"priority\": \"medium\", \"order_id\": \"C-77001\"}",
+      "latency_ms": 412.6,
+      "input_tokens": 152,
+      "output_tokens": 67
+    }
+  },
+  "a1604b2bd5a7f627": {
+    "input": "Search has been slow lately, maybe 5 seconds per query. It's annoying but I can ",
+    "response": {
+      "text": "```json\n{\"customer_email\": \"kofi.m@example.org\", \"category\": \"bug\", \"priority\": \"medium\", \"order_id\": null}\n```",
+      "latency_ms": 757.3,
+      "input_tokens": 146,
+      "output_tokens": 67
+    }
+  },
+  "c44c9276bfa9843c": {
+    "input": "Rubric: The output is a bare JSON object with no prose and no markdown code fenc",
+    "response": {
+      "text": "FAIL\nThe output is wrapped in a markdown code fence.",
+      "latency_ms": 440.8,
+      "input_tokens": 160,
+      "output_tokens": 14
+    }
+  }
+}
