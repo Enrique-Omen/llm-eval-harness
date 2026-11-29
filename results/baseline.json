@@ -1,0 +1,295 @@
+{
+  "results": [
+    {
+      "suite": "tickets",
+      "id": "t01-double-charge",
+      "error": null,
+      "output": "{\"customer_email\": \"maria.gomez@example.com\", \"category\": \"billing\", \"priority\": \"high\", \"order_id\": \"A-10293\"}",
+      "latency_ms": 661.7,
+      "input_tokens": 159,
+      "output_tokens": 67,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": true,
+          "detail": "json compare"
+        },
+        {
+          "type": "json_schema",
+          "passed": true,
+          "detail": "schema ok"
+        },
+        {
+          "type": "regex",
+          "passed": true,
+          "detail": "regex '\"order_id\": ?\"A-10293\"'"
+        },
+        {
+          "type": "llm_judge",
+          "passed": true,
+          "detail": "PASS"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "suite": "tickets",
+      "id": "t02-export-crash",
+      "error": null,
+      "output": "{\"customer_email\": \"devon.price@example.org\", \"category\": \"bug\", \"priority\": \"medium\", \"order_id\": null}",
+      "latency_ms": 946.3,
+      "input_tokens": 151,
+      "output_tokens": 66,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": true,
+          "detail": "json compare"
+        },
+        {
+          "type": "json_schema",
+          "passed": true,
+          "detail": "schema ok"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "contains 'bug'"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "suite": "tickets",
+      "id": "t03-locked-out",
+      "error": null,
+      "output": "{\"customer_email\": \"sam.okoye@example.net\", \"category\": \"account\", \"priority\": \"high\", \"order_id\": null}",
+      "latency_ms": 443.0,
+      "input_tokens": 155,
+      "output_tokens": 66,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": true,
+          "detail": "json compare"
+        },
+        {
+          "type": "json_schema",
+          "passed": true,
+          "detail": "schema ok"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "contains 'account'"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "suite": "tickets",
+      "id": "t04-dark-mode",
+      "error": null,
+      "output": "{\"customer_email\": \"lena.fischer@example.com\", \"category\": \"feature_request\", \"priority\": \"low\", \"order_id\": null}",
+      "latency_ms": 846.2,
+      "input_tokens": 139,
+      "output_tokens": 68,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": true,
+          "detail": "json compare"
+        },
+        {
+          "type": "json_schema",
+          "passed": true,
+          "detail": "schema ok"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "contains 'feature_request'"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "suite": "tickets",
+      "id": "t05-billing-address",
+      "error": null,
+      "output": "{\"customer_email\": \"accounts@brasserie-cler.example\", \"category\": \"billing\", \"priority\": \"low\", \"order_id\": null}",
+      "latency_ms": 698.1,
+      "input_tokens": 148,
+      "output_tokens": 68,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": true,
+          "detail": "json compare"
+        },
+        {
+          "type": "json_schema",
+          "passed": true,
+          "detail": "schema ok"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "contains 'billing'"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "suite": "tickets",
+      "id": "t06-checkout-500",
+      "error": null,
+      "output": "{\"customer_email\": \"ops@tiendaluna.example\", \"category\": \"bug\", \"priority\": \"high\", \"order_id\": \"B-55120\"}",
+      "latency_ms": 430.5,
+      "input_tokens": 149,
+      "output_tokens": 66,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": true,
+          "detail": "json compare"
+        },
+        {
+          "type": "json_schema",
+          "passed": true,
+          "detail": "schema ok"
+        },
+        {
+          "type": "regex",
+          "passed": true,
+          "detail": "regex '\"order_id\": ?\"B-55120\"'"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "suite": "tickets",
+      "id": "t07-change-email",
+      "error": null,
+      "output": "{\"customer_email\": \"priya.n@example.com\", \"category\": \"account\", \"priority\": \"low\", \"order_id\": null}",
+      "latency_ms": 821.5,
+      "input_tokens": 146,
+      "output_tokens": 65,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": true,
+          "detail": "json compare"
+        },
+        {
+          "type": "json_schema",
+          "passed": true,
+          "detail": "schema ok"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "contains 'account'"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "suite": "tickets",
+      "id": "t08-refund-missing",
+      "error": null,
+      "output": "{\"customer_email\": \"tomas.rey@example.com\", \"category\": \"billing\", \"priority\": \"medium\", \"order_id\": \"C-77001\"}",
+      "latency_ms": 412.6,
+      "input_tokens": 152,
+      "output_tokens": 67,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": false,
+          "detail": "json compare"
+        },
+        {
+          "type": "json_schema",
+          "passed": true,
+          "detail": "schema ok"
+        },
+        {
+          "type": "regex",
+          "passed": true,
+          "detail": "regex '\"order_id\": ?\"C-77001\"'"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "suite": "tickets",
+      "id": "t09-slow-search",
+      "error": null,
+      "output": "```json\n{\"customer_email\": \"kofi.m@example.org\", \"category\": \"bug\", \"priority\": \"medium\", \"order_id\": null}\n```",
+      "latency_ms": 757.3,
+      "input_tokens": 146,
+      "output_tokens": 67,
+      "checks": [
+        {
+          "type": "exact",
+          "passed": false,
+          "detail": "output is not JSON: Expecting value"
+        },
+        {
+          "type": "json_schema",
+          "passed": false,
+          "detail": "output is not JSON: Expecting value"
+        },
+        {
+          "type": "contains",
+          "passed": true,
+          "detail": "contains 'bug'"
+        },
+        {
+          "type": "llm_judge",
+          "passed": false,
+          "detail": "FAIL"
+        }
+      ],
+      "passed": false
+    }
+  ],
+  "metrics": {
+    "cases": 9,
+    "passed": 7,
+    "pass_rate": 0.778,
+    "by_check": {
+      "exact": {
+        "passed": 7,
+        "total": 9,
+        "pass_rate": 0.778
+      },
+      "json_schema": {
+        "passed": 8,
+        "total": 9,
+        "pass_rate": 0.889
+      },
+      "regex": {
+        "passed": 3,
+        "total": 3,
+        "pass_rate": 1.0
+      },
+      "llm_judge": {
+        "passed": 1,
+        "total": 2,
+        "pass_rate": 0.5
+      },
+      "contains": {
+        "passed": 6,
+        "total": 6,
+        "pass_rate": 1.0
+      }
+    },
+    "latency_ms": {
+      "mean": 668.6,
+      "p95": 846.2
+    },
+    "input_tokens": 1345,
+    "output_tokens": 600
+  }
+}
