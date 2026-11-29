@@ -12,7 +12,7 @@ python -m evalh run evals/ --provider replay --out results/run.json
 python -m evalh diff results/baseline.json results/run.json   # exit 1 on regression
 ```
 
-The replay provider reads recorded responses from `cassettes/`, so this runs offline with no API keys.
+The replay provider reads recorded responses from `cassettes/`, so this runs offline with no API keys. The bundled cassette is synthetic (generated with a stub provider, with two planted failures) so the demo shows both passes and regressions; record your own with `--record` and a real key.
 
 ## Example output
 
