@@ -1,22 +1,21 @@
 # llm-eval-harness
 
-Run a prompt (or agent) against a golden set of cases, score it with simple checks, and fail the build when a new version breaks something that used to work.
+A small CLI that runs a prompt or agent against a golden set of cases, scores each answer with simple checks, and exits non-zero when a new version breaks a case that used to pass.
 
-Changing a prompt or swapping a model usually fixes one case and quietly breaks another. This tool makes that visible: every run is saved as JSON, and `evalh diff` compares two runs case by case.
+Changing a prompt or swapping a model usually fixes one case and quietly breaks another. Every run is saved as JSON, and `evalh diff` compares two runs case by case, so the break shows up in CI instead of in production.
 
 ## Quickstart
 
+Needs Python 3.11 or newer. No API keys: the replay provider reads recorded answers from `cassettes/`.
+
 ```bash
+git clone https://github.com/Enrique-Omen/llm-eval-harness && cd llm-eval-harness
 pip install -e ".[dev]"
 python -m evalh run evals/ --provider replay --out results/run.json
 python -m evalh diff results/baseline.json results/run.json   # exit 1 on regression
 ```
 
-The replay provider reads recorded responses from `cassettes/`, so this runs offline with no API keys. The bundled cassette is synthetic (generated with a stub provider, with two planted failures) so the demo shows both passes and regressions; record your own with `--record` and a real key.
-
-## Example output
-
-The bundled golden set extracts structured fields from support tickets (9 cases):
+Output of the `run` step (the bundled set extracts fields from 9 support tickets):
 
 ```
 case                         result  failed checks               latency
@@ -26,20 +25,26 @@ tickets/t08-refund-missing   FAIL    exact                       413ms
 tickets/t09-slow-search      FAIL    exact,json_schema,llm_judge 757ms
 
 passed 7/9 (78%)
-  exact        7/9 (78%)
-  json_schema  8/9 (89%)
-  ...
 latency mean 668.6ms, p95 846.2ms
 tokens in 1345, out 600
 ```
 
-And when a later run breaks a case that passed in the baseline:
+and of `diff`:
+
+```
+baseline 7/9 -> run 7/9
+no regressions
+```
+
+When a later run breaks a case that passed in the baseline, `diff` lists it and exits 1. For example:
 
 ```
 baseline 7/9 -> run 6/9
 REGRESSED (passed -> failed):
   - tickets/t03-locked-out
 ```
+
+**Status:** early (0.1.0). The bundled cassette is synthetic, generated with a stub provider, with two planted failures so the demo shows both passes and regressions. To use it for real, record your own cassette with `--record` and an API key (see below).
 
 ## Writing cases
 
