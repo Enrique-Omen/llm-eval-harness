@@ -56,6 +56,23 @@ class Gemini:
         return Response(text, ms, usage.get("promptTokenCount"), usage.get("candidatesTokenCount"))
 
 
+class OpenAI:
+    def __init__(self, model):
+        self.model, self.key = model, os.environ["OPENAI_API_KEY"]
+
+    def complete(self, system, user):
+        data, ms = _post(
+            "https://api.openai.com/v1/chat/completions",
+            {"authorization": f"Bearer {self.key}"},
+            # no temperature: OpenAI reasoning models reject anything but the default
+            {"model": self.model,
+             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]},
+        )
+        usage = data.get("usage", {})
+        text = data["choices"][0]["message"]["content"] or ""
+        return Response(text, ms, usage.get("prompt_tokens"), usage.get("completion_tokens"))
+
+
 def call_key(system, user):
     return hashlib.sha256(f"{system}\n---\n{user}".encode()).hexdigest()[:16]
 
@@ -89,4 +106,4 @@ class Recorder:
         self.path.write_text(json.dumps(self.data, indent=2, ensure_ascii=False) + "\n")
 
 
-REAL = {"anthropic": Anthropic, "gemini": Gemini}
+REAL = {"anthropic": Anthropic, "gemini": Gemini, "openai": OpenAI}

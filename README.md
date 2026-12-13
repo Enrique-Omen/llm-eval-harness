@@ -73,7 +73,7 @@ cases:
 ## Real providers and recording
 
 ```bash
-export ANTHROPIC_API_KEY=...   # or GEMINI_API_KEY
+export ANTHROPIC_API_KEY=...   # or GEMINI_API_KEY / OPENAI_API_KEY (--provider gemini / openai)
 python -m evalh run evals/ --provider anthropic --model <model-name> --record
 ```
 
@@ -88,7 +88,7 @@ A provider is any object with `complete(system, user) -> Response`. In `evalh/pr
 - **Cassettes are keyed by a hash of (system prompt, input).** Edit a prompt and replay fails loudly for that case instead of serving a stale answer. Re-record when you change prompts on purpose.
 - **A failed call is a failed case**, not a crashed run, so one timeout does not hide the other results.
 - **The diff treats a vanished case as a regression.** Deleting a failing test should not turn the build green.
-- **Temperature 0**, but real models still vary; for noisy suites, compare pass rates instead of single cases.
+- **Temperature 0** on Anthropic and Gemini; the OpenAI provider leaves the API default, because reasoning models reject any other value. Real models still vary; for noisy suites, compare pass rates instead of single cases.
 - **Few dependencies** (httpx, pyyaml, jsonschema). Providers use plain HTTP, no vendor SDKs.
 - CI runs the replay eval and diffs it against the committed `results/baseline.json`. Update the baseline in the same commit as an intentional change.
 
